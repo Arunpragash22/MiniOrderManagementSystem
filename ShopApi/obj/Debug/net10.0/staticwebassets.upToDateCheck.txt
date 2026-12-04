@@ -1,0 +1,6 @@
+wwwroot\css\style.css
+wwwroot\index.html
+wwwroot\js\app.js
+C:\Users\proje\source\repos\MiniOrderManagementSystem\ShopApi\wwwroot\css\style.css
+C:\Users\proje\source\repos\MiniOrderManagementSystem\ShopApi\wwwroot\index.html
+C:\Users\proje\source\repos\MiniOrderManagementSystem\ShopApi\wwwroot\js\app.js

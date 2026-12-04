@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Order Management System</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Notification -->
+    <div id="notification" class="notification" hidden></div>
+
+    <!-- Authentication Section -->
+    <section id="authSection" class="auth-section">
+
+        <div class="auth-card">
+
+            <h1>MiniOrder</h1>
+            <p>Order Management System</p>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <h2>Welcome Back</h2>
+
+                <label for="loginUsername">Username</label>
+
+                <input type="text"
+                       id="loginUsername"
+                       placeholder="Enter username"
+                       autocomplete="username"
+                       required>
+
+                <label for="loginPassword">Password</label>
+
+                <input type="password"
+                       id="loginPassword"
+                       placeholder="Enter password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit" class="btn primary">
+                    Login
+                </button>
+
+                <p>
+                    Don't have an account?
+
+                    <button type="button"
+                            id="showRegisterBtn"
+                            class="link-btn">
+                        Register
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- Registration Form -->
+            <form id="registerForm" hidden>
+
+                <h2>Create Account</h2>
+
+                <label for="registerUsername">Username</label>
+
+                <input type="text"
+                       id="registerUsername"
+                       placeholder="Enter username"
+                       minlength="3"
+                       maxlength="100"
+                       required>
+
+                <label for="registerPassword">Password</label>
+
+                <input type="password"
+                       id="registerPassword"
+                       placeholder="Enter password"
+                       autocomplete="new-password"
+                       minlength="6"
+                       maxlength="100"
+                       required>
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       placeholder="Confirm password"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="submit" class="btn primary">
+                    Register
+                </button>
+
+                <p>
+                    Already have an account?
+
+                    <button type="button"
+                            id="showLoginBtn"
+                            class="link-btn">
+                        Login
+                    </button>
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main Application -->
+    <div id="appSection" hidden>
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="brand">
+                <h2>MiniOrder</h2>
+                <span>Management System</span>
+            </div>
+
+            <div class="user-info">
+
+                <span id="currentUsername"></span>
+
+                <span id="currentRole"
+                      class="role-badge">
+                </span>
+
+                <button id="logoutBtn"
+                        class="btn danger">
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Navigation -->
+        <nav id="navigation" class="navigation">
+
+            <button class="nav-btn active"
+                    data-section="productsSection">
+                Products
+            </button>
+
+            <button class="nav-btn"
+                    data-section="ordersSection">
+                Orders
+            </button>
+
+            <button class="nav-btn admin-only"
+                    data-section="adminSection"
+                    hidden>
+                Manage Products
+            </button>
+
+            <button class="nav-btn admin-only"
+                    data-section="reportsSection"
+                    hidden>
+                Sales Reports
+            </button>
+
+        </nav>
+
+
+        <main class="container">
+
+            <!-- Product Catalog -->
+            <section id="productsSection"
+                     class="page-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h1>Product Catalog</h1>
+                        <p>Browse products and place orders.</p>
+                    </div>
+
+                    <span id="productCount"></span>
+
+                </div>
+
+
+                <!-- Search and Page Size -->
+                <div class="toolbar">
+
+                    <input type="search"
+                           id="searchInput"
+                           placeholder="Search products...">
+
+                    <select id="pageSizeSelect"
+                            aria-label="Products per page">
+
+                        <option value="5">5 per page</option>
+
+                        <option value="10" selected>
+                            10 per page
+                        </option>
+
+                        <option value="20">
+                            20 per page
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="shop-layout">
+
+                    <!-- Products -->
+                    <div>
+
+                        <div id="productList"
+                             class="product-grid">
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination">
+
+                            <button id="prevPageBtn"
+                                    class="btn secondary">
+                                Previous
+                            </button>
+
+                            <span id="pageInfo">
+                                Page 1 of 1
+                            </span>
+
+                            <button id="nextPageBtn"
+                                    class="btn secondary">
+                                Next
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Shopping Cart -->
+                    <aside class="cart-panel">
+
+                        <h2>
+                            Shopping Cart
+                            (<span id="cartCount">0</span>)
+                        </h2>
+
+                        <div id="cartItems">
+                            <p>Your cart is empty.</p>
+                        </div>
+
+                        <div class="cart-total">
+
+                            <strong>Total Amount</strong>
+
+                            <strong id="cartTotal">
+                                Rs. 0.00
+                            </strong>
+
+                        </div>
+
+                        <label for="customerSelect">
+                            Select Customer
+                        </label>
+
+                        <select id="customerSelect">
+
+                            <option value="">
+                                Select a customer
+                            </option>
+
+                        </select>
+
+                        <button id="placeOrderBtn"
+                                class="btn primary"
+                                disabled>
+                            Place Order
+                        </button>
+
+                        <button id="clearCartBtn"
+                                class="btn secondary">
+                            Clear Cart
+                        </button>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- Order History -->
+            <section id="ordersSection"
+                     class="page-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <div>
+                        <h1>Order History</h1>
+                        <p>View and manage orders.</p>
+                    </div>
+
+                    <button id="refreshOrdersBtn"
+                            class="btn secondary">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Admin Product Management -->
+            <section id="adminSection"
+                     class="page-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <div>
+                        <h1>Product Management</h1>
+                        <p>Add, update and deactivate products.</p>
+                    </div>
+
+                    <button id="addProductBtn"
+                            class="btn primary">
+                        + Add Product
+                    </button>
+
+                </div>
+
+
+                <!-- Product Form -->
+                <div id="productFormPanel"
+                     class="form-panel"
+                     hidden>
+
+                    <h2 id="productFormTitle">
+                        Add Product
+                    </h2>
+
+                    <form id="productForm">
+
+                        <input type="hidden"
+                               id="productId">
+
+                        <div class="form-grid">
+
+                            <div>
+
+                                <label for="productName">
+                                    Product Name
+                                </label>
+
+                                <input type="text"
+                                       id="productName"
+                                       maxlength="100"
+                                       required>
+
+                            </div>
+
+                            <div>
+
+                                <label for="productPrice">
+                                    Price
+                                </label>
+
+                                <input type="number"
+                                       id="productPrice"
+                                       min="0.01"
+                                       step="0.01"
+                                       required>
+
+                            </div>
+
+                            <div>
+
+                                <label for="productStock">
+                                    Stock
+                                </label>
+
+                                <input type="number"
+                                       id="productStock"
+                                       min="0"
+                                       step="1"
+                                       required>
+
+                            </div>
+
+                            <div class="checkbox-group">
+
+                                <input type="checkbox"
+                                       id="productActive"
+                                       checked>
+
+                                <label for="productActive">
+                                    Active Product
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="btn primary">
+                                Save Product
+                            </button>
+
+                            <button type="button"
+                                    id="cancelProductBtn"
+                                    class="btn secondary">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Admin Product Table -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminProductsBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Sales Reports -->
+            <section id="reportsSection"
+                     class="page-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <div>
+                        <h1>Sales Reports</h1>
+                        <p>View completed order sales.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Date Filter -->
+                <form id="reportForm"
+                      class="report-filter">
+
+                    <div>
+
+                        <label for="fromDate">
+                            From Date
+                        </label>
+
+                        <input type="date"
+                               id="fromDate"
+                               required>
+
+                    </div>
+
+                    <div>
+
+                        <label for="toDate">
+                            To Date
+                        </label>
+
+                        <input type="date"
+                               id="toDate"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn primary">
+                        Generate Report
+                    </button>
+
+                </form>
+
+
+                <!-- Report Summary -->
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+
+                        <h3>Total Products Sold</h3>
+
+                        <strong id="reportTotalQuantity">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-card">
+
+                        <h3>Total Revenue</h3>
+
+                        <strong id="reportTotalRevenue">
+                            Rs. 0.00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Report Table -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Quantity Sold</th>
+                                <th>Total Revenue</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- Order Details Dialog -->
+        <dialog id="orderDetailsDialog">
+
+            <div class="dialog-header">
+
+                <h2>Order Details</h2>
+
+                <button id="closeOrderDetailsBtn"
+                        class="btn secondary">
+                    Close
+                </button>
+
+            </div>
+
+            <div id="orderDetailsContent">
+            </div>
+
+        </dialog>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>
+                Mini Order Management System |
+                ASP.NET Core & TypeScript
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- Compiled TypeScript -->
+    <script type="module" src="/js/app.js"></script>
+
+</body>
+
+</html>
